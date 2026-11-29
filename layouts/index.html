@@ -50,14 +50,18 @@
 
         <!-- DIVIDER 1 -->
     
-        {{/* 1. Fetch writeups from the primary (EN) site */}}
-        {{ $enSite := index .Sites 0 }}
-        {{ $writeups := where $enSite.RegularPages "Section" "blog"}}
-        {{ $latestWriteup := index $writeups.ByDate.Reverse 0 }}
-        
-        {{ with $latestWriteup }}
-            {{/* 2. Get current language translation, or default back to EN */}}
-            {{ $target := index (where .AllTranslations "Lang" $.Lang) 0 | default . }}
+        {{/* Find the event whose endDate is in the past and closest to now */}}
+        {{ $latestEvent := false }}
+        {{ range sort (where .Site.RegularPages "Section" "events") "Params.enddate" "desc" }}
+            {{ if and (not $latestEvent) .Params.enddate (ne .Params.draft true) }}
+                {{ if (time.AsTime .Params.enddate).Before now }}
+                    {{ $latestEvent = . }}
+                {{ end }}
+            {{ end }}
+        {{ end }}
+
+        {{ with $latestEvent }}
+            {{ $target := . }}
             <div class="col">
                 {{ with $target.Resources.Get $target.Params.mainImage }}
                     <p>
