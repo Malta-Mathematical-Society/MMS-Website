@@ -2,6 +2,7 @@
 baseURL = 'https://mms.org.mt/' #site.BaseURL
 title = 'Malta Mathematical Society' #site.Title
 copyright = '© 2026 Malta Mathematical Society' #site.Copyright
+timeZone = 'Europe/Malta'
 
 defaultContentLanguage = 'en' 
 defaultContentLanguageInSubDir = true
