@@ -3,8 +3,9 @@ name: Deploy Hugo site to Pages
 on:
   push:
     branches: [ "master" ] #trigger automatic build when code is pushed/merged to master
-  workflow_dispatch: #no sceduled midnight builds, because we dont need it.
-  #only time we need to re-build is when we merge.
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *' #rebuild every night to sort past and upcoming events, since "now" is only evaluated at build time
 
 permissions:
   contents: read
